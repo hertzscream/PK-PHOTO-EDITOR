@@ -1,17 +1,17 @@
-# PK PHOTO EDITOR 0.6.0 validation
+# PK PHOTO EDITOR0.6.1 validation
 
-2026-12-06 Asia/Bangkok. versionCode11; minSdk34/target36; Room3 unchanged; Recipe4.
+2026-12-06 Asia/Bangkok. versionCode12, minSdk34/target36, Room3 unchanged, Recipe5. Same debug certificate.
 
 - assembleDebug / assembleDebugAndroidTest / testDebugUnitTest / lintDebug: PASS.
-- JVM30 tests,0 failures. Added codec4/legacy round-trip, scene selection, bounded deterministic output, skin hue ordering, zero-strength identity, field interpolation and bright-blue-sky clipping regression.
-- Android14/API34:28 tests,0 failures,0 skipped;161.943s.
-- Android16/API36:28 tests,0 failures,0 skipped;182.853s.
-- Lint0 errors,20 existing warnings.
+- JVM33 tests,0 failures. Detail tests cover identity, flat regions, isolated outliers, bounded gains, lower warm-hue gain, chroma differences and Recipe1–5 compatibility.
+- Android14/API34:28 tests,0 failures,0 skipped;201.74s.
+- Android16/API36:28 tests,0 failures,0 skipped;183.652s.
+- Lint0 errors,21 non-blocking warnings (dependency version/KTX/vector suggestions).
 
-AutoProWorkflowTest performs real button presses, slider update, undo/redo, applies to selected images, verifies persisted recipe amounts and tests renderer identity at0 plus dimensions at100%. Existing export, update, trash, project, migration, history and preview tests pass. Update fixtures are code12 and use matching/different owned test signers. No production key is created.
+AutoProWorkflowTest now taps Natural Detail45%, checks undo/redo and applies settings to selected images; decoded photo recipes retain both Auto Pro and detail amounts. SiteScreensTest captures the new control with an owned illustration. Existing project, migration, export, queue, updater and history tests pass. Owned updater fixtures use versionCode13 and matching/different signers.
 
-After full validation, only the Auto Pro dock icon was corrected from a tinted brand bitmap/vector to a native star outline. AutoProWorkflowTest and SiteScreensTest were rerun on both API34/API36 to validate that final UI artifact. Their logs are included separately.
+Private evaluation processes six reference inputs through the Android renderer, comparing Auto Pro alone to Auto Pro plus45% detail at the same dimensions. Evaluation files stay in ignored reference_images; no personal photos enter APK, public site, source archive or release. Renderer changes luminance at existing coordinates with no warp or synthesis. This is not an identity-matching/face-recognition test and not a trained restoration model. There is no claim of faithful recovery of missing detail.
 
-An opt-in private evaluation renders all6 reference inputs through the real Android renderer at1400px long edge. Dimensions and original coordinate geometry are retained at the selected evaluation resolution. Inputs and results stay under ignored reference_images/auto-pro-private, excluded from APK, public assets and source ZIP. No public/private face matching claim is made. Pixel math never warps geometry or synthesizes content. This evaluation is a visual check, not a trained model or a blind perceptual-quality benchmark.
+Visual evaluation found contouring risk on compressed night imagery with a hard threshold. Final code uses a soft detail knee plus the existing outlier, shadow/highlight and hue gates. Both complete Android suites were rerun after that change. See DETAIL_ENHANCEMENT.md for limitations, numerical caps and behavior replacing the older sharpening stage when enabled. Severe blur and absent facial detail remain unresolved source limitations.
 
-Review identified sky clipping from global positive exposure; exposure now fades toward highlights and local contrast is attenuated near white. Regression test added. Very hazy night images still differ substantially from generated targets; missing sky/texture cannot be restored faithfully. See AUTO_PRO.md for algorithm, hue protection limits and behavior with presets/manual edits. Physical-device, TalkBack, foldable and rotation QA remain future release-readiness work. APK is still debug-signed testing distribution.
+Evidence: dist/validation/0.6.1/. Physical-device/accessibility QA and production signing remain outstanding release-readiness work. APK is a testing build.

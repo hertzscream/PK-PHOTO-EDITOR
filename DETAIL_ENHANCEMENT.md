@@ -1,0 +1,11 @@
+# Natural detail enhancement v1 — 0.6.1
+
+A conservative pixel enhancement stage for existing detail. It does not synthesize texture, restore a generated face, recognize identity, change geometry, upscale or claim to reconstruct missing information. Faces remain at the original coordinates with the original features.
+
+An8-neighbor bilateral luminance mean (radius scales with image size) supplies a bounded high-pass with a soft threshold to avoid contours in smooth/compressed regions. Flat regions, isolated outliers, deep shadows and near-white highlights are gated. Added luminance is capped at6.375 byte levels at100%, with a conservative warm-hue gate reducing that cap to1.594 levels. Equal RGB deltas preserve chroma differences; gamut limits reduce delta jointly. This is heuristic color protection, not face detection or an anatomically complete facial mask. Some warm objects are protected and some cool-lit face areas are not. No sharpening method can prove identity similarity from color math alone; the strongest guarantee here is that no content or geometry is synthesized.
+
+Default recommendation45%; adjustable0–100% under Auto Pro and Details. It replaces the older sharpening stage while active, avoiding stacking;0 restores the previous sharpening setting. Other color/light edits are retained. Auto Pro, built-in presets, undo/redo, batch scope and custom tone snapshots preserve the setting. New presets can explicitly carry their own detail amount. Recipe5 appends one float; schemas1–4 read as disabled and remain byte stable. No database migration. No model downloads or image uploads.
+
+Strip overlap equals radius, so every neighborhood sees the same source regardless of stripe boundary. Inputs are already opaque processed SDR sRGB pixels. The detail function never writes into its input array. Runtime uses existing bounded stripe buffers, with no additional full-resolution bitmap or neighborhood allocation per pixel.
+
+Private reference evaluation uses the six owned reference inputs through the Android renderer and remains ignored/local. It is not training or a perceptual-quality benchmark. Results should be checked at100% against the original; severe blur or absent facial detail requires a separate restoration approach with an explicit risk of invented features.
