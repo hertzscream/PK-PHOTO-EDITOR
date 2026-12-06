@@ -5,7 +5,7 @@ Official website and Android APK releases for PK PHOTO EDITOR.
 - Website: https://hertzscream.github.io/PK-PHOTO-EDITOR/
 - Download: https://github.com/hertzscream/PK-PHOTO-EDITOR/releases/latest
 - Android 14 or later (API 34+)
-- Current version: 0.5.1 (versionCode 10), testing build signed with the existing debug certificate.
+- Current version: 0.6.0 (versionCode 11), testing build signed with the existing debug certificate.
 
 ## ใช้งาน
 
@@ -49,3 +49,5 @@ Official website and Android APK releases for PK PHOTO EDITOR.
 
 
 0.5.1 ขยายพื้นที่ภาพในหน้าแต่ง ใช้เครื่องมือไอคอนกับแผงปรับแบบเปิด–ปิด ปัดซ้าย/ขวาเปลี่ยนรูปเมื่อพอดีจอ ซูมแล้วลากดูภาพ และแตะดูเต็มจอได้
+
+0.6.0 เพิ่ม PK Auto Pro วิเคราะห์แสงในเครื่องพร้อมโหมดฉาก ความเข้ม0–100% และการใช้กับชุด ไม่สร้างเนื้อหาภาพใหม่ ข้อจำกัดใน AUTO_PRO.md
