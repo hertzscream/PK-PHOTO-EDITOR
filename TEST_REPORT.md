@@ -12,3 +12,6 @@ Physical X200 Pro inference, performance, heat and peak memory remain unmeasured
 
 Distribution uses GitHub Releases with PK-PHOTO-EDITOR.apk, update.json and SHA256SUMS.txt. The update manifest targets versionCode15 in the main app package; AI Lab has a separate package and cannot be installed over the main app.
 
+
+Live publication verification: latest/download/update.json returns0.7.0/code15; the official website shows0.7.0. Installed0.6.1/code12 on API34 downloaded the full190,887,227-byte published APK through its real UpdateClient, verified SHA256 fdc2f7d888a09035b599852b57e8caa440017eb7bf7c32b5c18739d368179ec8 and passed package/version/signing-certificate validation. One explicit opt-in live test passed in26.466s. No installation was performed by this live test. Release: https://github.com/hertzscream/PK-PHOTO-EDITOR/releases/tag/v0.7.0
+
