@@ -1,3 +1,5 @@
+> เอกสารประวัติ: เครื่องมือAI/Auto Proถูกถอดใน0.8.0แล้ว ดู [SAVE_AND_SHARE.md](SAVE_AND_SHARE.md) สำหรับรุ่นปัจจุบัน
+
 # AI Enhance ใน PK PHOTO EDITOR 0.7.0
 
 รวมเครื่องมือ AI ไว้ในแอปหลัก `com.kee.proshotlocal` รุ่น0.7.1/versionCode16 อัปเดตทับ0.6.1ได้ ไม่ต้องย้ายโปรเจกต์ไป AI Lab
